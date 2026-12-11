@@ -30,6 +30,13 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - uses: aelfric/rclone-deploy@v1.0.0
+        if: github.event_name == 'push'
+        with:
+          source: "build"
+          destination: "/public/ballot-example"
+          user: deploy-ballot-example
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
       - name: 📂 Sync files
         if: github.ref == 'refs/heads/main'
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
